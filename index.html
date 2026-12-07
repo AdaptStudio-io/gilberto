@@ -128,6 +128,19 @@ h2{margin:0;font-family:var(--sub);font-weight:800;text-transform:uppercase;lett
 .card .coracao[aria-pressed="true"] svg{fill:var(--laranja);stroke:var(--laranja)}
 .card:hover .coracao,.card:focus-within .coracao,.card .coracao[aria-pressed="true"]{opacity:1}
 @media (hover:none){.card .coracao{opacity:1}}
+/* Marcar para ajuste (lápis), ao lado do coração */
+.card .ajuste{position:absolute;right:54px;bottom:8px;z-index:2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;color:var(--texto);background:rgba(10,10,10,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .2s,background .2s}
+.card .ajuste svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card .ajuste[aria-pressed="true"]{background:var(--laranja);color:var(--preto);opacity:1}
+.card:hover .ajuste,.card:focus-within .ajuste{opacity:1}
+@media (hover:none){.card .ajuste{opacity:1}}
+.card.marcada::after{content:"";position:absolute;inset:0;border:3px solid var(--laranja);border-radius:inherit;pointer-events:none;z-index:1}
+.ic.aj[aria-pressed="true"]{background:var(--laranja);color:var(--preto)}
+.chip.aj svg{fill:none!important;stroke:currentColor!important;stroke-linecap:round;stroke-linejoin:round}
+.pedido{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:40;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 24px;border-radius:999px;background:var(--laranja);color:var(--preto);font:500 17px/1 var(--corpo);text-decoration:none;white-space:nowrap;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+.pedido svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pedido[hidden]{display:none}
+.com-pedido .aviso{bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 66px)}
 
 .vazio{max-width:34rem;padding:clamp(48px,8vw,96px) 0}
 .vazio p{margin:0 0 8px;color:var(--leitura)}
@@ -269,6 +282,7 @@ html.abrindo,html.abrindo body{overflow:hidden}
   <div class="barra vidro">
     <span class="cont" id="v-cont" aria-live="polite"></span>
     <div class="acoes">
+      <button class="ic aj" type="button" id="v-aj" aria-pressed="false" aria-label="Marcar para ajuste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></button>
       <button class="ic fav" type="button" id="v-fav" aria-pressed="false" aria-label="Favoritar"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg></button>
       <a class="ic" id="v-baixar" href="#" aria-label="Baixar esta foto"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg></a>
       <button class="ic apre" type="button" id="v-apre" aria-pressed="false" aria-label="Apresentação"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></button>
@@ -281,6 +295,7 @@ html.abrindo,html.abrindo body{overflow:hidden}
 </div>
 
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+<a class="pedido" id="pedido" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg><span></span></a>
 
 <script>window.DADOS={"fotos":[{"id":"Aniversário Gilberto 78","w":2400,"h":1600,"tw":960,"th":640,"cor":"#74766b","cap":"ambiente","r":5,"d":1},{"id":"Aniversário Gilberto 80","w":1600,"h":2400,"tw":640,"th":960,"cor":"#6e6f6b","cap":"convidados","r":5,"d":1},{"id":"Aniversário Gilberto 81","w":1600,"h":2400,"tw":640,"th":960,"cor":"#666966","cap":"convidados","r":5,"d":1},{"id":"Aniversário Gilberto 82","w":1600,"h":2400,"tw":640,"th":960,"cor":"#6c6e6a","cap":"convidados","r":5,"d":1},{"id":"Aniversário Gilberto 79","w":1600,"h":2400,"tw":640,"th":960,"cor":"#797873","cap":"convidados","r":5,"d":1},{"id":"Aniversário Gilberto 62","w":2400,"h":1600,"tw":960,"th":640,"cor":"#a09d87","cap":"convidados","r":4,"d":1},{"id":"Aniversário Gilberto 96","w":2400,"h":1600,"tw":960,"th":640,"cor":"#79848f","cap":"convidados","r":4,"d":1},{"id":"Aniversário Gilberto 97","w":2400,"h":1600,"tw":960,"th":640,"cor":"#6c7882","cap":"convidados","r":4,"d":1},{"id":"Aniversário Gilberto 98","w":2400,"h":1600,"tw":960,"th":640,"cor":"#787c87","cap":"convidados","r":4,"d":1},{"id":"Aniversário Gilberto 99","w":2400,"h":1600,"tw":960,"th":640,"cor":"#748395","cap":"convidados","r":4,"d":1},{"id":"Aniversário Gilberto 100","w":2400,"h":1600,"tw":960,"th":640,"cor":"#545b5d","cap":"convidados","r":4,"d":1},{"id":"Aniversário Gilberto 101","w":2400,"h":1600,"tw":960,"th":640,"cor":"#6d7981","cap":"convidados","r":4,"d":1},{"id":"Aniversário Gilberto 102","w":1600,"h":2400,"tw":640,"th":960,"cor":"#69767d","cap":"convidados","r":4,"d":1},{"id":"Aniversário Gilberto 103","w":2400,"h":1600,"tw":960,"th":640,"cor":"#6f706e","cap":"convidados","r":4,"d":1},{"id":"Aniversário Gilberto 104","w":2400,"h":1600,"tw":960,"th":640,"cor":"#6a6f6c","cap":"convidados","r":4,"d":1},{"id":"Aniversário Gilberto 15","w":2400,"h":1600,"tw":960,"th":640,"cor":"#625b48","cap":"convidados","r":3},{"id":"Aniversário Gilberto 57","w":2400,"h":1600,"tw":960,"th":640,"cor":"#7b7768","cap":"convidados","r":3},{"id":"Aniversário Gilberto 60","w":2400,"h":1600,"tw":960,"th":640,"cor":"#78877d","cap":"convidados","r":3},{"id":"Aniversário Gilberto 67","w":2400,"h":1600,"tw":960,"th":640,"cor":"#5b7e7c","cap":"convidados","r":3},{"id":"Aniversário Gilberto 68","w":1599,"h":2400,"tw":639,"th":960,"cor":"#5b8281","cap":"convidados","r":3},{"id":"Aniversário Gilberto 114","w":2400,"h":1600,"tw":960,"th":640,"cor":"#88795d","cap":"convidados","r":3},{"id":"Aniversário Gilberto 115","w":2400,"h":1600,"tw":960,"th":640,"cor":"#7e745c","cap":"convidados","r":3},{"id":"Aniversário Gilberto 116","w":2400,"h":1600,"tw":960,"th":640,"cor":"#807158","cap":"convidados","r":3},{"id":"Aniversário Gilberto 117","w":2400,"h":1600,"tw":960,"th":640,"cor":"#7f705c","cap":"convidados","r":3},{"id":"Aniversário Gilberto 118","w":2400,"h":1600,"tw":960,"th":640,"cor":"#8e7c61","cap":"convidados","r":3},{"id":"Aniversário Gilberto 83","w":2400,"h":1600,"tw":960,"th":640,"cor":"#9f887d","cap":"convidados","r":3},{"id":"Aniversário Gilberto 119","w":2400,"h":1600,"tw":960,"th":640,"cor":"#7f7d6b","cap":"convidados","r":3},{"id":"Aniversário Gilberto 120","w":2400,"h":1600,"tw":960,"th":640,"cor":"#7e7b6a","cap":"convidados","r":3},{"id":"Aniversário Gilberto 121","w":2400,"h":1600,"tw":960,"th":640,"cor":"#81796f","cap":"convidados","r":3},{"id":"Aniversário Gilberto 122","w":2400,"h":1600,"tw":960,"th":640,"cor":"#777970","cap":"convidados","r":3},{"id":"Aniversário Gilberto 123","w":2400,"h":1600,"tw":960,"th":640,"cor":"#83765e","cap":"convidados","r":3},{"id":"Aniversário Gilberto 124","w":2400,"h":1600,"tw":960,"th":640,"cor":"#877a62","cap":"convidados","r":3},{"id":"Aniversário Gilberto 125","w":1600,"h":2400,"tw":640,"th":960,"cor":"#797259","cap":"convidados","r":3},{"id":"Aniversário Gilberto 126","w":2400,"h":1600,"tw":960,"th":640,"cor":"#706b6c","cap":"convidados","r":3},{"id":"Aniversário Gilberto 127","w":2400,"h":1600,"tw":960,"th":640,"cor":"#676867","cap":"convidados","r":3},{"id":"Aniversário Gilberto 128","w":1600,"h":2400,"tw":640,"th":960,"cor":"#74706b","cap":"convidados","r":3},{"id":"Aniversário Gilberto 129","w":2400,"h":1600,"tw":960,"th":640,"cor":"#605b51","cap":"convidados","r":3},{"id":"Aniversário Gilberto 130","w":2400,"h":1728,"tw":960,"th":691,"cor":"#615e53","cap":"convidados","r":3},{"id":"Aniversário Gilberto 131","w":2400,"h":1600,"tw":960,"th":640,"cor":"#686159","cap":"convidados","r":3},{"id":"Aniversário Gilberto 132","w":2400,"h":1600,"tw":960,"th":640,"cor":"#6e6f58","cap":"convidados","r":3},{"id":"Aniversário Gilberto 133","w":2400,"h":1600,"tw":960,"th":640,"cor":"#8c8273","cap":"convidados","r":3},{"id":"Aniversário Gilberto 134","w":2400,"h":1600,"tw":960,"th":640,"cor":"#767662","cap":"convidados","r":3},{"id":"Aniversário Gilberto 135","w":2400,"h":1600,"tw":960,"th":640,"cor":"#76745a","cap":"convidados","r":3},{"id":"Aniversário Gilberto 136","w":1600,"h":2400,"tw":640,"th":960,"cor":"#6a6c68","cap":"convidados","r":3},{"id":"Aniversário Gilberto 137","w":2400,"h":1600,"tw":960,"th":640,"cor":"#827140","cap":"convidados","r":3},{"id":"Aniversário Gilberto 90","w":2400,"h":1600,"tw":960,"th":640,"cor":"#94885a","cap":"convidados","r":3},{"id":"Aniversário Gilberto 94","w":2400,"h":1600,"tw":960,"th":640,"cor":"#897a4a","cap":"convidados","r":3},{"id":"Aniversário Gilberto 95","w":2400,"h":1600,"tw":960,"th":640,"cor":"#797c7f","cap":"convidados","r":3},{"id":"Aniversário Gilberto 106","w":2400,"h":1600,"tw":960,"th":640,"cor":"#8f866b","cap":"convidados","r":3},{"id":"Aniversário Gilberto 107","w":2400,"h":1600,"tw":960,"th":640,"cor":"#7a6f46","cap":"convidados","r":3},{"id":"Aniversário Gilberto 108","w":2400,"h":1600,"tw":960,"th":640,"cor":"#75694f","cap":"convidados","r":3},{"id":"Aniversário Gilberto 111","w":2400,"h":1600,"tw":960,"th":640,"cor":"#786d57","cap":"convidados","r":3},{"id":"Aniversário Gilberto 112","w":2400,"h":1600,"tw":960,"th":640,"cor":"#7b725b","cap":"convidados","r":3},{"id":"Aniversário Gilberto 113","w":2400,"h":1600,"tw":960,"th":640,"cor":"#7e725b","cap":"convidados","r":3},{"id":"Aniversário Gilberto 89","w":1759,"h":2400,"tw":703,"th":960,"cor":"#696e65","cap":"convidados","r":3},{"id":"Aniversário Gilberto 7","w":2400,"h":1600,"tw":960,"th":640,"cor":"#797e64","cap":"convidados","r":2},{"id":"Aniversário Gilberto 8","w":2400,"h":1600,"tw":960,"th":640,"cor":"#4d4839","cap":"convidados","r":2},{"id":"Aniversário Gilberto 9","w":2400,"h":1600,"tw":960,"th":640,"cor":"#838172","cap":"convidados","r":2},{"id":"Aniversário Gilberto 10","w":2400,"h":1600,"tw":960,"th":640,"cor":"#655e5d","cap":"convidados","r":2},{"id":"Aniversário Gilberto 11","w":2400,"h":1600,"tw":960,"th":640,"cor":"#837d5a","cap":"ambiente","r":2},{"id":"Aniversário Gilberto 12","w":2400,"h":1600,"tw":960,"th":640,"cor":"#818279","cap":"convidados","r":2},{"id":"Aniversário Gilberto 13","w":2400,"h":1600,"tw":960,"th":640,"cor":"#516161","cap":"convidados","r":2},{"id":"Aniversário Gilberto 16","w":2400,"h":1600,"tw":960,"th":640,"cor":"#625a4f","cap":"convidados","r":2},{"id":"Aniversário Gilberto 17","w":2400,"h":1600,"tw":960,"th":640,"cor":"#786f4e","cap":"convidados","r":2},{"id":"Aniversário Gilberto 18","w":2400,"h":1600,"tw":960,"th":640,"cor":"#777360","cap":"convidados","r":2},{"id":"Aniversário Gilberto 19","w":2400,"h":1600,"tw":960,"th":640,"cor":"#8e7757","cap":"convidados","r":2},{"id":"Aniversário Gilberto 24","w":2400,"h":1600,"tw":960,"th":640,"cor":"#5a564f","cap":"convidados","r":2},{"id":"Aniversário Gilberto 25","w":2400,"h":1600,"tw":960,"th":640,"cor":"#6b674b","cap":"convidados","r":2},{"id":"Aniversário Gilberto 26","w":2400,"h":1600,"tw":960,"th":640,"cor":"#787167","cap":"convidados","r":2},{"id":"Aniversário Gilberto 27","w":2400,"h":1600,"tw":960,"th":640,"cor":"#6f684d","cap":"convidados","r":2},{"id":"Aniversário Gilberto 28","w":1600,"h":2400,"tw":640,"th":960,"cor":"#52443f","cap":"convidados","r":2},{"id":"Aniversário Gilberto 29","w":2400,"h":1600,"tw":960,"th":640,"cor":"#8e8a71","cap":"convidados","r":2},{"id":"Aniversário Gilberto 31","w":2400,"h":1600,"tw":960,"th":640,"cor":"#837043","cap":"convidados","r":2},{"id":"Aniversário Gilberto 32","w":2400,"h":1600,"tw":960,"th":640,"cor":"#496961","cap":"convidados","r":2},{"id":"Aniversário Gilberto 33","w":2400,"h":1600,"tw":960,"th":640,"cor":"#46675f","cap":"convidados","r":2},{"id":"Aniversário Gilberto 34","w":2400,"h":1600,"tw":960,"th":640,"cor":"#55625c","cap":"convidados","r":2},{"id":"Aniversário Gilberto 35","w":2400,"h":1600,"tw":960,"th":640,"cor":"#748b91","cap":"convidados","r":2},{"id":"Aniversário Gilberto 36","w":1600,"h":2400,"tw":640,"th":960,"cor":"#323939","cap":"convidados","r":2},{"id":"Aniversário Gilberto 37","w":1600,"h":2400,"tw":640,"th":960,"cor":"#565952","cap":"convidados","r":2},{"id":"Aniversário Gilberto 38","w":1600,"h":2400,"tw":640,"th":960,"cor":"#4d5447","cap":"convidados","r":2},{"id":"Aniversário Gilberto 39","w":1600,"h":2400,"tw":640,"th":960,"cor":"#545c4c","cap":"convidados","r":2},{"id":"Aniversário Gilberto 40","w":2400,"h":1600,"tw":960,"th":640,"cor":"#373535","cap":"convidados","r":2},{"id":"Aniversário Gilberto 41","w":2400,"h":1600,"tw":960,"th":640,"cor":"#3e3e32","cap":"convidados","r":2},{"id":"Aniversário Gilberto 42","w":1600,"h":2400,"tw":640,"th":960,"cor":"#6d5546","cap":"convidados","r":2},{"id":"Aniversário Gilberto 43","w":2400,"h":1600,"tw":960,"th":640,"cor":"#6b6a53","cap":"convidados","r":2},{"id":"Aniversário Gilberto 44","w":2400,"h":1600,"tw":960,"th":640,"cor":"#706c60","cap":"convidados","r":2},{"id":"Aniversário Gilberto 45","w":2400,"h":1600,"tw":960,"th":640,"cor":"#7c7461","cap":"convidados","r":2},{"id":"Aniversário Gilberto 48","w":2400,"h":1600,"tw":960,"th":640,"cor":"#6c7256","cap":"ambiente","r":2},{"id":"Aniversário Gilberto 49","w":1600,"h":2400,"tw":640,"th":960,"cor":"#384149","cap":"convidados","r":2},{"id":"Aniversário Gilberto 50","w":1600,"h":2400,"tw":640,"th":960,"cor":"#465b6c","cap":"convidados","r":2},{"id":"Aniversário Gilberto 51","w":1600,"h":2400,"tw":640,"th":960,"cor":"#73706e","cap":"convidados","r":2},{"id":"Aniversário Gilberto 52","w":1600,"h":2400,"tw":640,"th":960,"cor":"#595048","cap":"convidados","r":2},{"id":"Aniversário Gilberto 53","w":1600,"h":2400,"tw":640,"th":960,"cor":"#3d4e5e","cap":"convidados","r":2},{"id":"Aniversário Gilberto 54","w":1600,"h":2400,"tw":640,"th":960,"cor":"#404549","cap":"convidados","r":2},{"id":"Aniversário Gilberto 55","w":1600,"h":2400,"tw":640,"th":960,"cor":"#6a6366","cap":"convidados","r":2},{"id":"Aniversário Gilberto 56","w":1600,"h":2400,"tw":640,"th":960,"cor":"#666b66","cap":"convidados","r":2},{"id":"Aniversário Gilberto 58","w":1600,"h":2400,"tw":640,"th":960,"cor":"#75826e","cap":"convidados","r":2},{"id":"Aniversário Gilberto 59","w":2400,"h":1600,"tw":960,"th":640,"cor":"#7d8d75","cap":"convidados","r":2},{"id":"Aniversário Gilberto 61","w":2400,"h":1600,"tw":960,"th":640,"cor":"#6b736b","cap":"convidados","r":2},{"id":"Aniversário Gilberto 63","w":1600,"h":2400,"tw":640,"th":960,"cor":"#5e615d","cap":"convidados","r":2},{"id":"Aniversário Gilberto 64","w":1600,"h":2400,"tw":640,"th":960,"cor":"#70796a","cap":"convidados","r":2},{"id":"Aniversário Gilberto 65","w":2400,"h":1600,"tw":960,"th":640,"cor":"#6c7578","cap":"convidados","r":2},{"id":"Aniversário Gilberto 66","w":2400,"h":1600,"tw":960,"th":640,"cor":"#666465","cap":"convidados","r":2},{"id":"Aniversário Gilberto 69","w":2400,"h":1600,"tw":960,"th":640,"cor":"#5d625e","cap":"convidados","r":2},{"id":"Aniversário Gilberto 70","w":2400,"h":1600,"tw":960,"th":640,"cor":"#5a646b","cap":"convidados","r":2},{"id":"Aniversário Gilberto 71","w":2400,"h":1600,"tw":960,"th":640,"cor":"#545b5a","cap":"convidados","r":2},{"id":"Aniversário Gilberto 72","w":1600,"h":2400,"tw":640,"th":960,"cor":"#333c3c","cap":"convidados","r":2},{"id":"Aniversário Gilberto 73","w":2400,"h":1600,"tw":960,"th":640,"cor":"#6c6e5d","cap":"convidados","r":2},{"id":"Aniversário Gilberto 74","w":2400,"h":1600,"tw":960,"th":640,"cor":"#72715e","cap":"convidados","r":2},{"id":"Aniversário Gilberto 105","w":1600,"h":2400,"tw":640,"th":960,"cor":"#989b95","cap":"convidados","r":2},{"id":"Aniversário Gilberto 109","w":1600,"h":2400,"tw":640,"th":960,"cor":"#5e6d7c","cap":"convidados","r":2},{"id":"Aniversário Gilberto 110","w":2400,"h":1600,"tw":960,"th":640,"cor":"#6d7578","cap":"convidados","r":2},{"id":"Aniversário Gilberto 91","w":1534,"h":2400,"tw":613,"th":960,"cor":"#8c9d64","cap":"convidados","r":2},{"id":"Aniversário Gilberto 92","w":2400,"h":1832,"tw":960,"th":732,"cor":"#6f844d","cap":"convidados","r":2},{"id":"Aniversário Gilberto 84","w":2400,"h":1600,"tw":960,"th":640,"cor":"#757867","cap":"convidados","r":2},{"id":"Aniversário Gilberto 85","w":1600,"h":2400,"tw":640,"th":960,"cor":"#7c8176","cap":"convidados","r":2},{"id":"Aniversário Gilberto 86","w":1472,"h":2400,"tw":588,"th":960,"cor":"#515152","cap":"convidados","r":2},{"id":"Aniversário Gilberto 87","w":1584,"h":2400,"tw":633,"th":960,"cor":"#4e5353","cap":"convidados","r":2},{"id":"Aniversário Gilberto 88","w":1613,"h":2400,"tw":645,"th":960,"cor":"#5f595a","cap":"convidados","r":2},{"id":"Aniversário Gilberto 93","w":1600,"h":2400,"tw":640,"th":960,"cor":"#807c76","cap":"convidados","r":2},{"id":"Aniversário Gilberto 1","w":2400,"h":1600,"tw":960,"th":640,"cor":"#5f624e","cap":"ambiente","r":1},{"id":"Aniversário Gilberto 2","w":2400,"h":1600,"tw":960,"th":640,"cor":"#7f8273","cap":"ambiente","r":1},{"id":"Aniversário Gilberto 3","w":2400,"h":1600,"tw":960,"th":640,"cor":"#60603b","cap":"ambiente","r":1},{"id":"Aniversário Gilberto 4","w":2400,"h":1600,"tw":960,"th":640,"cor":"#888f8c","cap":"ambiente","r":1},{"id":"Aniversário Gilberto 5","w":2400,"h":1600,"tw":960,"th":640,"cor":"#63503e","cap":"ambiente","r":1},{"id":"Aniversário Gilberto 6","w":2400,"h":1600,"tw":960,"th":640,"cor":"#696054","cap":"ambiente","r":1},{"id":"Aniversário Gilberto 14","w":2400,"h":1600,"tw":960,"th":640,"cor":"#919a89","cap":"ambiente","r":1},{"id":"Aniversário Gilberto 20","w":2400,"h":1600,"tw":960,"th":640,"cor":"#617182","cap":"ambiente","r":1},{"id":"Aniversário Gilberto 21","w":2400,"h":1600,"tw":960,"th":640,"cor":"#3a4656","cap":"ambiente","r":1},{"id":"Aniversário Gilberto 22","w":2400,"h":1600,"tw":960,"th":640,"cor":"#313a46","cap":"ambiente","r":1},{"id":"Aniversário Gilberto 23","w":2400,"h":1600,"tw":960,"th":640,"cor":"#313841","cap":"ambiente","r":1},{"id":"Aniversário Gilberto 30","w":2400,"h":1600,"tw":960,"th":640,"cor":"#818f94","cap":"ambiente","r":1},{"id":"Aniversário Gilberto 46","w":2400,"h":1600,"tw":960,"th":640,"cor":"#8a8c80","cap":"ambiente","r":1},{"id":"Aniversário Gilberto 47","w":2400,"h":1600,"tw":960,"th":640,"cor":"#5a5a48","cap":"convidados","r":1},{"id":"Aniversário Gilberto 75","w":1600,"h":2400,"tw":640,"th":960,"cor":"#71736f","cap":"ambiente","r":1},{"id":"Aniversário Gilberto 76","w":2400,"h":1600,"tw":960,"th":640,"cor":"#597379","cap":"ambiente","r":1},{"id":"Aniversário Gilberto 77","w":1600,"h":2400,"tw":640,"th":960,"cor":"#afa19b","cap":"ambiente","r":1},{"id":"Aniversário Gilberto 140","w":2400,"h":1600,"tw":960,"th":640,"cor":"#737568","cap":"convidados","r":1},{"id":"Aniversário Gilberto 138","w":2400,"h":1600,"tw":960,"th":640,"cor":"#46463e","cap":"parabens","r":1},{"id":"Aniversário Gilberto 139","w":2400,"h":1600,"tw":960,"th":640,"cor":"#474439","cap":"parabens","r":1},{"id":"Aniversário Gilberto 141","w":2400,"h":1600,"tw":960,"th":640,"cor":"#3b3b38","cap":"parabens","r":1},{"id":"Aniversário Gilberto 142","w":2400,"h":1600,"tw":960,"th":640,"cor":"#393a37","cap":"parabens","r":1},{"id":"Aniversário Gilberto 143","w":1600,"h":2400,"tw":640,"th":960,"cor":"#4e4d46","cap":"parabens","r":1},{"id":"Aniversário Gilberto 144","w":2400,"h":1600,"tw":960,"th":640,"cor":"#40413a","cap":"parabens","r":1},{"id":"Aniversário Gilberto 145","w":2400,"h":1600,"tw":960,"th":640,"cor":"#3f3c37","cap":"parabens","r":1},{"id":"Aniversário Gilberto 146","w":2400,"h":1600,"tw":960,"th":640,"cor":"#433e39","cap":"parabens","r":1},{"id":"Aniversário Gilberto 147","w":2400,"h":1600,"tw":960,"th":640,"cor":"#24261f","cap":"parabens","r":1}],"capitulos":[{"id":"convidados","nome":"Convidados"},{"id":"parabens","nome":"Parabéns"},{"id":"ambiente","nome":"Ambiente"}],"linkAlta":"https://drive.google.com/drive/folders/1ZvAsP9LufT4Ycc51Cvyfm7mSymvbRPy7?usp=drive_link","linkVideos":"https://drive.google.com/drive/folders/15SPFl6jFVN6gur09O_zfSV7CbUOD-JyM?usp=drive_link"};</script>
 <script>
@@ -303,6 +318,22 @@ try{favs=new Set(JSON.parse(localStorage.getItem(CHAVE)||"[]"));}catch(e){}
 function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify(Array.from(favs)));}catch(e){}}
 var soFav=false;
 
+/* Ajustes: fotos que a cliente marca para reajuste (neste aparelho); o pedido segue pelo WhatsApp */
+var CHAVE_AJ="adapt-gilberto-2026-ajustes", LAPIS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>', WHATS="5581987950719";
+var ajustes=new Set();
+try{ajustes=new Set(JSON.parse(localStorage.getItem(CHAVE_AJ)||"[]"));}catch(e){}
+function salvarAj(){try{localStorage.setItem(CHAVE_AJ,JSON.stringify(Array.from(ajustes)));}catch(e){}}
+var soAj=false;
+function numero(id){var m=/(\d+)\s*$/.exec(id);return m?+m[1]:0;}
+function pintarAj(b,on){b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Tirar do pedido de ajuste":"Marcar para ajuste");}
+function alternarAj(id){
+  var on=!ajustes.has(id);on?ajustes.add(id):ajustes.delete(id);salvarAj();
+  document.querySelectorAll('.card[data-id="'+id+'"]').forEach(function(c){c.classList.toggle("marcada",on);var b=c.querySelector(".ajuste");if(b)pintarAj(b,on);});
+  if(vAberto()&&lista[idx].id===id)pintarAj($("#v-aj"),on);
+  avisar(on?"Marcada para ajuste":"Tirada do pedido de ajuste");
+  if(soAj&&!on&&!vAberto())montar();contar(true);
+}
+
 var avisoT;
 function avisar(t){var a=$("#aviso");a.textContent=t;a.classList.add("on");clearTimeout(avisoT);avisoT=setTimeout(function(){a.classList.remove("on");},2200);}
 
@@ -317,17 +348,22 @@ function cartao(f,lista){
   var c=document.createElement("button");c.type="button";c.className="coracao";c.innerHTML=CORACAO;pintarFav(c,favs.has(f.id));
   b.addEventListener("click",function(){abrir(lista(),lista().indexOf(f),fig);});
   c.addEventListener("click",function(){alternar(f.id);});
-  fig.append(im,b,c);return fig;
+  var a=document.createElement("button");a.type="button";a.className="ajuste";a.innerHTML=LAPIS;pintarAj(a,ajustes.has(f.id));
+  a.addEventListener("click",function(){alternarAj(f.id);});
+  if(ajustes.has(f.id))fig.classList.add("marcada");
+  fig.append(im,b,a,c);return fig;
 }
 function pintarFav(b,on){b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Tirar das favoritas":"Favoritar");}
 
 /* Capítulos e chips */
 var chips=$("#chips"), caps=$("#capitulos");
-function visiveis(){return soFav?ORDEM.filter(function(f){return favs.has(f.id);}):ORDEM;}
+function visiveis(){return soFav?ORDEM.filter(function(f){return favs.has(f.id);}):soAj?ORDEM.filter(function(f){return ajustes.has(f.id);}):ORDEM;}
 function montar(){
   caps.innerHTML="";chips.innerHTML="";
   var lista=visiveis();
   $("#vazio").hidden=lista.length>0;
+  $("#vazio h2").textContent=soAj?"Nenhuma foto marcada para ajuste":"Nenhuma favorita ainda";
+  $("#vazio p").textContent=soAj?"Toque no lápis de uma foto para marcar o que precisa de ajuste.":"Toque no coração de uma foto para guardá-la aqui. As favoritas ficam salvas neste aparelho.";
   CAPS.forEach(function(c){
     var fs=lista.filter(function(f){return f.cap===c.id;});
     if(!fs.length)return;
@@ -343,10 +379,16 @@ function montar(){
   cf.setAttribute("aria-pressed",soFav?"true":"false");cf.innerHTML=CORACAO+"Favoritas <span>"+favs.size+"</span>";
   cf.addEventListener("click",function(){filtrar(!soFav);});
   chips.appendChild(cf);
+  var ca=document.createElement("button");ca.type="button";ca.className="chip vidro aj";ca.id="chip-aj";
+  ca.setAttribute("aria-pressed",soAj?"true":"false");ca.innerHTML=LAPIS+"Ajustes <span>"+ajustes.size+"</span>";
+  ca.hidden=!ajustes.size&&!soAj;
+  ca.addEventListener("click",function(){filtrarAj(!soAj);});
+  chips.appendChild(ca);
   justificar();observarCaps();
   document.querySelectorAll(".grade").forEach(function(g){roGal.observe(g);});
 }
-function filtrar(v){soFav=v;montar();var y=$("#chips").getBoundingClientRect().top+scrollY-90;if(scrollY>y)scrollTo({top:y,behavior:calmo?"auto":"smooth"});}
+function filtrarAj(v){soAj=v;soFav=false;montar();var y=$("#chips").getBoundingClientRect().top+scrollY-90;if(scrollY>y)scrollTo({top:y,behavior:calmo?"auto":"smooth"});}
+function filtrar(v){soFav=v;soAj=false;montar();var y=$("#chips").getBoundingClientRect().top+scrollY-90;if(scrollY>y)scrollTo({top:y,behavior:calmo?"auto":"smooth"});}
 $("#ver-todas").addEventListener("click",function(){filtrar(false);});
 
 /* Linhas justificadas: proporção original, sem corte, bordas alinhadas.
@@ -425,6 +467,14 @@ function alternar(id){
 }
 function contar(pulsa){
     var cf=$("#chip-fav");if(cf)cf.querySelector("span").textContent=favs.size;
+    var ca=$("#chip-aj");if(ca){ca.querySelector("span").textContent=ajustes.size;ca.hidden=!ajustes.size&&!soAj;}
+    var ns=Array.from(ajustes).map(numero).sort(function(a,b){return a-b;}),pd=$("#pedido");
+    pd.hidden=!ns.length;document.documentElement.classList.toggle("com-pedido",ns.length>0);
+    if(ns.length){
+      pd.querySelector("span").textContent="Enviar pedido de ajuste ("+ns.length+")";
+      var txt="Olá! Separei "+(ns.length===1?"esta foto":"estas fotos")+" do aniversário do Gilberto para ajuste:\n"+ns.map(function(n){return "Foto "+n;}).join("\n")+"\n\nO que ajustar:";
+      pd.href="https://wa.me/"+WHATS+"?text="+encodeURIComponent(txt);
+    }
 }
 
 /* Visualizador */
@@ -443,7 +493,7 @@ function render(){
   resetZoom();posTrilho(0,false);
   var f=lista[idx];
   $("#v-cont").textContent=(idx+1)+" / "+n;
-    pintarFav($("#v-fav"),favs.has(f.id));
+    pintarFav($("#v-fav"),favs.has(f.id));pintarAj($("#v-aj"),ajustes.has(f.id));
   hist("replaceState",{vis:1},"#foto-"+f.n);
   [2,-2].forEach(function(k){var v=lista[(idx+k+n)%n];if(v)(new Image()).src=web(v);});
 }
@@ -493,6 +543,7 @@ $("#v-ant").addEventListener("click",function(){passo(-1);});
 $("#v-prox").addEventListener("click",function(){passo(1);});
 $("#v-fechar").addEventListener("click",function(){fechar(false);});
 $("#v-fav").addEventListener("click",function(){alternar(lista[idx].id);});
+$("#v-aj").addEventListener("click",function(){alternarAj(lista[idx].id);});
 addEventListener("popstate",function(){if(vAberto())fechar(true);else if(!$("#folha").hidden)folha(false);});
 addEventListener("resize",function(){if(vAberto()){W=innerWidth;posTrilho(0,false);}});
 document.addEventListener("keydown",function(e){
