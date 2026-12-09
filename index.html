@@ -129,6 +129,9 @@ h2{margin:0;font-family:var(--sub);font-weight:800;text-transform:uppercase;lett
 .card:hover .coracao,.card:focus-within .coracao,.card .coracao[aria-pressed="true"]{opacity:1}
 @media (hover:none){.card .coracao{opacity:1}}
 /* Vídeo do Parabéns: cartão na grade e player em tela cheia */
+.cap-video{display:flex;justify-content:flex-start}
+.cap-video .card.filme{height:min(72svh,640px);width:auto;max-width:100%}
+@media (max-width:640px){.cap-video .card.filme{height:auto;width:min(78vw,360px)}}
 .card.filme{cursor:pointer}
 .card.filme .abrir{cursor:pointer}
 .card.filme img{opacity:1}
@@ -407,13 +410,18 @@ function montar(){
   $("#vazio").hidden=lista.length>0;
   $("#vazio h2").textContent=soAj?"Nenhuma foto marcada para ajuste":"Nenhuma favorita ainda";
   $("#vazio p").textContent=soAj?"Toque no lápis de uma foto para marcar o que precisa de ajuste.":"Toque no coração de uma foto para guardá-la aqui. As favoritas ficam salvas neste aparelho.";
+  if(!soFav&&!soAj){
+    var sv=document.createElement("section");sv.className="capitulo";sv.id="cap-video";sv.setAttribute("aria-label","Vídeo");
+    var bx=document.createElement("div");bx.className="cap-video";bx.appendChild(cartaoVideo());sv.appendChild(bx);caps.appendChild(sv);
+    var chv=document.createElement("a");chv.className="chip vidro";chv.href="#cap-video";chv.dataset.cap="video";
+    chv.innerHTML='Vídeo <span>1</span>';chips.appendChild(chv);
+  }
   CAPS.forEach(function(c){
     var fs=lista.filter(function(f){return f.cap===c.id;});
     if(!fs.length)return;
     var s=document.createElement("section");s.className="capitulo";s.id="cap-"+c.id;s.setAttribute("aria-label",c.nome);
     s.innerHTML='<div class="grade"></div>';
     var g=s.querySelector(".grade");
-    if(c.id==="parabens"&&!soFav&&!soAj)g.appendChild(cartaoVideo());
     fs.forEach(function(f){g.appendChild(cartao(f,visiveis));});
     caps.appendChild(s);
     var ch=document.createElement("a");ch.className="chip vidro";ch.href="#cap-"+c.id;ch.dataset.cap=c.id;
