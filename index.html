@@ -129,7 +129,8 @@ h2{margin:0;font-family:var(--sub);font-weight:800;text-transform:uppercase;lett
 .card:hover .coracao,.card:focus-within .coracao,.card .coracao[aria-pressed="true"]{opacity:1}
 @media (hover:none){.card .coracao{opacity:1}}
 /* Vídeo do Parabéns: cartão na grade e player em tela cheia */
-.cap-video{display:flex;justify-content:flex-start}
+.cap-video{display:flex;justify-content:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}
+.cap-video .card.filme{flex:0 0 auto;scroll-snap-align:start}
 .cap-video .card.filme{height:min(72svh,640px);width:auto;max-width:100%}
 @media (max-width:640px){.cap-video .card.filme{height:auto;width:min(78vw,360px)}}
 .card.filme{cursor:pointer}
@@ -310,7 +311,7 @@ html.abrindo,html.abrindo body{overflow:hidden}
   <div class="progresso" id="v-prog"></div>
 </div>
 
-<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Vídeo do parabéns" hidden>
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Vídeo" hidden>
   <video id="p-video" controls playsinline preload="none" poster="video/parabens-poster.jpg"></video>
   <div class="barra vidro">
     <button class="ic" type="button" id="p-baixar" aria-label="Baixar vídeo"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg></button>
@@ -379,19 +380,23 @@ function cartao(f,lista){
 function pintarFav(b,on){b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",on?"Tirar das favoritas":"Favoritar");}
 
 /* Vídeo do Parabéns */
-var VIDEO={src:"video/parabens.mp4",poster:"video/parabens-poster.jpg",nome:"Gilberto-parabens.mp4"};
-function cartaoVideo(){
-  var fig=document.createElement("figure");fig.className="card filme";fig.dataset.id="video-parabens";fig.style.aspectRatio="1080 / 1920";
-  var im=document.createElement("img");im.alt="";im.decoding="async";im.loading="lazy";im.src=VIDEO.poster;im.width=1080;im.height=1920;
-  var b=document.createElement("button");b.type="button";b.className="abrir";b.setAttribute("aria-label","Assistir ao vídeo do parabéns");
-  b.addEventListener("click",function(){abrirVideo(true);});
+var VIDEOS=[{id:"video-parabens",src:"video/parabens.mp4",poster:"video/parabens-poster.jpg",nome:"Gilberto-parabens.mp4",tag:"Vídeo · 1:51",rot:"Assistir ao vídeo do parabéns"},
+{id:"video-album-1",src:"video/album-1.mp4",poster:"video/album-1-poster.jpg",nome:"Gilberto-album-1.mp4",tag:"Álbum de fotos · 1:00",rot:"Assistir ao álbum de fotos 1"},
+{id:"video-album-2",src:"video/album-2.mp4",poster:"video/album-2-poster.jpg",nome:"Gilberto-album-2.mp4",tag:"Álbum de fotos · 1:00",rot:"Assistir ao álbum de fotos 2"},
+{id:"video-album-3",src:"video/album-3.mp4",poster:"video/album-3-poster.jpg",nome:"Gilberto-album-3.mp4",tag:"Álbum de fotos · 1:00",rot:"Assistir ao álbum de fotos 3"}];
+var VIDEO=VIDEOS[0];
+function cartaoVideo(V){
+  var fig=document.createElement("figure");fig.className="card filme";fig.dataset.id=V.id;fig.style.aspectRatio="1080 / 1920";
+  var im=document.createElement("img");im.alt="";im.decoding="async";im.loading="lazy";im.src=V.poster;im.width=1080;im.height=1920;
+  var b=document.createElement("button");b.type="button";b.className="abrir";b.setAttribute("aria-label",V.rot);
+  b.addEventListener("click",function(){abrirVideo(true,V);});
   var pl=document.createElement("span");pl.className="play";pl.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
-  var tg=document.createElement("span");tg.className="tag";tg.textContent="Vídeo · 1:51";
+  var tg=document.createElement("span");tg.className="tag";tg.textContent=V.tag;
   fig.append(im,b,pl,tg);return fig;
 }
-function abrirVideo(on){
+function abrirVideo(on,V){
   var pv=$("#player"),v=$("#p-video");
-  if(on){if(!v.getAttribute("src"))v.src=VIDEO.src;pv.hidden=false;document.body.style.overflow="hidden";v.play().catch(function(){});$("#p-fechar").focus({preventScroll:true});}
+  if(on){if(V&&V!==VIDEO){VIDEO=V;v.removeAttribute("src");}if(!v.getAttribute("src")){v.poster=VIDEO.poster;v.src=VIDEO.src;}pv.hidden=false;document.body.style.overflow="hidden";v.play().catch(function(){});$("#p-fechar").focus({preventScroll:true});}
   else{v.pause();pv.hidden=true;document.body.style.overflow="";}
 }
 $("#p-fechar").addEventListener("click",function(){abrirVideo(false);});
@@ -412,9 +417,9 @@ function montar(){
   $("#vazio p").textContent=soAj?"Toque no lápis de uma foto para marcar o que precisa de ajuste.":"Toque no coração de uma foto para guardá-la aqui. As favoritas ficam salvas neste aparelho.";
   if(!soFav&&!soAj){
     var sv=document.createElement("section");sv.className="capitulo";sv.id="cap-video";sv.setAttribute("aria-label","Vídeo");
-    var bx=document.createElement("div");bx.className="cap-video";bx.appendChild(cartaoVideo());sv.appendChild(bx);caps.appendChild(sv);
+    var bx=document.createElement("div");bx.className="cap-video";VIDEOS.forEach(function(V){bx.appendChild(cartaoVideo(V));});sv.appendChild(bx);caps.appendChild(sv);
     var chv=document.createElement("a");chv.className="chip vidro";chv.href="#cap-video";chv.dataset.cap="video";
-    chv.innerHTML='Vídeo <span>1</span>';chips.appendChild(chv);
+    chv.innerHTML='Vídeos <span>'+VIDEOS.length+'</span>';chips.appendChild(chv);
   }
   CAPS.forEach(function(c){
     var fs=lista.filter(function(f){return f.cap===c.id;});
@@ -446,7 +451,7 @@ $("#ver-todas").addEventListener("click",function(){filtrar(false);});
 /* Linhas justificadas: proporção original, sem corte, bordas alinhadas.
    As quebras de linha saem de uma partição equilibrada (altura de cada linha o mais perto possível do alvo);
    a largura de cada foto é flex-grow = proporção, então as linhas fecham exatas em qualquer largura e zoom. */
-var PROP={"video-parabens":1080/1920};FOTOS.forEach(function(f){PROP[f.id]=f.w/f.h;});
+var PROP={};VIDEOS.forEach(function(V){PROP[V.id]=1080/1920;});FOTOS.forEach(function(f){PROP[f.id]=f.w/f.h;});
 function alvoAltura(W){return Math.max(110,Math.min(Math.min(330,.13*W+100),innerHeight*.42));}
 function particao(rs,W,gap,T){
   var n=rs.length,custo=[0],corte=[0],MAX=12;
